@@ -1,0 +1,92 @@
+{
+	"Golang errors": {},
+	"Issues": [
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "676",
+				"url": "https://cwe.mitre.org/data/definitions/676.html"
+			},
+			"rule_id": "G114",
+			"details": "Use of net/http serve function that has no support for setting timeouts",
+			"file": "/Users/patimatakubova/Desktop/VaultFS/cmd/server/main.go",
+			"code": "39: \tlog.Println(\"listening on\", cfg.Addr)\n40: \tlog.Fatal(http.ListenAndServe(cfg.Addr, router))\n41: }\n",
+			"line": "40",
+			"column": "12",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "400",
+				"url": "https://cwe.mitre.org/data/definitions/400.html"
+			},
+			"rule_id": "G120",
+			"details": "Unbounded form parsing in HTTP handlers can cause memory exhaustion: (*net/http.Request).ParseMultipartForm",
+			"file": "/Users/patimatakubova/Desktop/VaultFS/internal/handler/file.go",
+			"code": "21: func (h *FileHandler) Upload(w http.ResponseWriter, r *http.Request) {\n22: \tif err := r.ParseMultipartForm(32 \u003c\u003c 20); err != nil {\n23: \t\twriteError(w, http.StatusBadRequest, \"bad multipart\")\n",
+			"line": "22",
+			"column": "32",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "22",
+				"url": "https://cwe.mitre.org/data/definitions/22.html"
+			},
+			"rule_id": "G304",
+			"details": "Potential file inclusion via variable",
+			"file": "/Users/patimatakubova/Desktop/VaultFS/internal/storage/disk.go",
+			"code": "34: func (d *Disk) Open(path string) (*os.File, error) {\n35: \treturn os.Open(path)\n36: }\n",
+			"line": "35",
+			"column": "9",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "22",
+				"url": "https://cwe.mitre.org/data/definitions/22.html"
+			},
+			"rule_id": "G304",
+			"details": "Potential file inclusion via variable",
+			"file": "/Users/patimatakubova/Desktop/VaultFS/internal/storage/disk.go",
+			"code": "21: \tpath := filepath.Join(d.dir, filename)\n22: \tdst, err := os.Create(path)\n23: \tif err != nil {\n",
+			"line": "22",
+			"column": "14",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "276",
+				"url": "https://cwe.mitre.org/data/definitions/276.html"
+			},
+			"rule_id": "G301",
+			"details": "Expect directory permissions to be 0750 or less",
+			"file": "/Users/patimatakubova/Desktop/VaultFS/internal/storage/disk.go",
+			"code": "13: func NewDisk(dir string) (*Disk, error) {\n14: \tif err := os.MkdirAll(dir, 0o755); err != nil {\n15: \t\treturn nil, err\n",
+			"line": "14",
+			"column": "12",
+			"nosec": false,
+			"suppressions": null
+		}
+	],
+	"Stats": {
+		"files": 15,
+		"lines": 677,
+		"nosec": 0,
+		"found": 5
+	},
+	"GosecVersion": "dev"
+}

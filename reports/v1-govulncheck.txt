@@ -1,0 +1,605 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-6859
+    HTTP/1 server crash due to MaxBytesReader header race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6859
+  Standard library
+    Found in: net/http@go1.25.5
+    Fixed in: net/http@go1.26.11
+    Example traces found:
+      #1: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.CanonicalHeaderKey
+      #2: internal/handler/response.go:15:12: handler.writeError calls http.Error
+      #3: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.http2responseWriter.WriteHeader, which eventually calls http.Header.Del
+      #4: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.Header.Get
+      #5: internal/handler/file.go:91:16: handler.FileHandler.Download calls http.Header.Set
+      #6: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+      #7: internal/handler/file.go:27:30: handler.FileHandler.Upload calls http.Request.FormFile
+      #8: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm
+      #9: internal/handler/router.go:15:16: handler.NewRouter calls http.ServeMux.HandleFunc
+      #10: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.body.Read
+      #11: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyEOFSignal.Read
+      #12: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyLocked.Read
+      #13: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.checkConnErrorWriter.Write
+      #14: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.chunkWriter.Write
+      #15: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.connReader.Read
+      #16: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.expectContinueReader.Read
+      #17: internal/session/store.go:35:18: session.newToken calls rand.Read, which eventually calls http.loggingConn.Read
+      #18: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.loggingConn.Write
+      #19: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #20: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls http.onceCloseListener.Close
+      #21: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.ReadFrom
+      #22: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.Write
+      #23: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.response.WriteHeader
+
+Vulnerability #2: GO-2026-6809
+    Distrust compromised intermediate certificates in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-6809
+  Standard library
+    Found in: crypto/x509@go1.25.5
+    Fixed in: crypto/x509@go1.26.10
+    Example traces found:
+      #1: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls x509.Certificate.Verify
+
+Vulnerability #3: GO-2026-6617
+    HTTP/2 server crash due to HPACK encoder race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6617
+  Standard library
+    Found in: net/http@go1.25.5
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/handler/response.go:15:12: handler.writeError calls http.Error
+      #2: internal/handler/response.go:15:12: handler.writeError calls http.Error
+      #3: internal/handler/file.go:91:16: handler.FileHandler.Download calls http.Header.Set
+      #4: internal/handler/file.go:91:16: handler.FileHandler.Download calls http.Header.Set
+      #5: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+      #6: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+      #7: internal/handler/file.go:27:30: handler.FileHandler.Upload calls http.Request.FormFile
+      #8: internal/handler/file.go:27:30: handler.FileHandler.Upload calls http.Request.FormFile
+      #9: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm
+      #10: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm
+      #11: internal/handler/router.go:15:16: handler.NewRouter calls http.ServeMux.HandleFunc
+      #12: internal/handler/router.go:15:16: handler.NewRouter calls http.ServeMux.HandleFunc
+      #13: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.body.Read
+      #14: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.body.Read
+      #15: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyEOFSignal.Read
+      #16: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyEOFSignal.Read
+      #17: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyLocked.Read
+      #18: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyLocked.Read
+      #19: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.checkConnErrorWriter.Write
+      #20: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.checkConnErrorWriter.Write
+      #21: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.chunkWriter.Write
+      #22: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.chunkWriter.Write
+      #23: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.connReader.Read
+      #24: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.connReader.Read
+      #25: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.expectContinueReader.Read
+      #26: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.expectContinueReader.Read
+      #27: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ConnectionError.Error
+      #28: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ConnectionError.Error
+      #29: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #30: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #31: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #32: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #33: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #34: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #35: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #36: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #37: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #38: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #39: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #40: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #41: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2StreamError.Error
+      #42: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2StreamError.Error
+      #43: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #44: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #45: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2chunkWriter.Write
+      #46: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2chunkWriter.Write
+      #47: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2connError.Error
+      #48: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2connError.Error
+      #49: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2duplicatePseudoHeaderError.Error
+      #50: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2duplicatePseudoHeaderError.Error
+      #51: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldNameError.Error
+      #52: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldNameError.Error
+      #53: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldValueError.Error
+      #54: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldValueError.Error
+      #55: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2pseudoHeaderError.Error
+      #56: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2pseudoHeaderError.Error
+      #57: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.http2requestBody.Read
+      #58: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.http2requestBody.Read
+      #59: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.Write
+      #60: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.Write
+      #61: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.http2responseWriter.WriteHeader
+      #62: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.http2responseWriter.WriteHeader
+      #63: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.WriteString
+      #64: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.WriteString
+      #65: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #66: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #67: internal/session/store.go:35:18: session.newToken calls rand.Read, which eventually calls http.loggingConn.Read
+      #68: internal/session/store.go:35:18: session.newToken calls rand.Read, which eventually calls http.loggingConn.Read
+      #69: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.loggingConn.Write
+      #70: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.loggingConn.Write
+      #71: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #72: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #73: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls http.onceCloseListener.Close
+      #74: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls http.onceCloseListener.Close
+      #75: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.ReadFrom
+      #76: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.ReadFrom
+      #77: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.Write
+      #78: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.Write
+      #79: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.response.WriteHeader
+      #80: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.response.WriteHeader
+
+Vulnerability #4: GO-2026-6613
+    HTTP/1 server connection desynchronization after 2xx CONNECT response in
+    net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6613
+  Standard library
+    Found in: net/http@go1.25.5
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.CanonicalHeaderKey
+      #2: internal/handler/response.go:15:12: handler.writeError calls http.Error
+      #3: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.http2responseWriter.WriteHeader, which eventually calls http.Header.Del
+      #4: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.Header.Get
+      #5: internal/handler/file.go:91:16: handler.FileHandler.Download calls http.Header.Set
+      #6: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+      #7: internal/handler/file.go:27:30: handler.FileHandler.Upload calls http.Request.FormFile
+      #8: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm
+      #9: internal/handler/router.go:15:16: handler.NewRouter calls http.ServeMux.HandleFunc
+      #10: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.body.Read
+      #11: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyEOFSignal.Read
+      #12: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyLocked.Read
+      #13: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.checkConnErrorWriter.Write
+      #14: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.chunkWriter.Write
+      #15: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.connReader.Read
+      #16: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.expectContinueReader.Read
+      #17: internal/session/store.go:35:18: session.newToken calls rand.Read, which eventually calls http.loggingConn.Read
+      #18: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.loggingConn.Write
+      #19: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #20: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls http.onceCloseListener.Close
+      #21: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.ReadFrom
+      #22: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.Write
+      #23: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.response.WriteHeader
+
+Vulnerability #5: GO-2026-6612
+    Double flow control refund on HTTP/2 server streams in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6612
+  Standard library
+    Found in: net/http@go1.25.5
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/handler/response.go:15:12: handler.writeError calls http.Error
+      #2: internal/handler/response.go:15:12: handler.writeError calls http.Error
+      #3: internal/handler/file.go:91:16: handler.FileHandler.Download calls http.Header.Set
+      #4: internal/handler/file.go:91:16: handler.FileHandler.Download calls http.Header.Set
+      #5: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+      #6: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+      #7: internal/handler/file.go:27:30: handler.FileHandler.Upload calls http.Request.FormFile
+      #8: internal/handler/file.go:27:30: handler.FileHandler.Upload calls http.Request.FormFile
+      #9: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm
+      #10: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm
+      #11: internal/handler/router.go:15:16: handler.NewRouter calls http.ServeMux.HandleFunc
+      #12: internal/handler/router.go:15:16: handler.NewRouter calls http.ServeMux.HandleFunc
+      #13: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.body.Read
+      #14: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.body.Read
+      #15: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyEOFSignal.Read
+      #16: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyEOFSignal.Read
+      #17: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyLocked.Read
+      #18: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyLocked.Read
+      #19: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.checkConnErrorWriter.Write
+      #20: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.checkConnErrorWriter.Write
+      #21: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.chunkWriter.Write
+      #22: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.chunkWriter.Write
+      #23: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.connReader.Read
+      #24: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.connReader.Read
+      #25: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.expectContinueReader.Read
+      #26: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.expectContinueReader.Read
+      #27: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ConnectionError.Error
+      #28: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ConnectionError.Error
+      #29: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #30: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #31: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #32: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #33: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #34: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #35: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #36: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #37: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #38: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #39: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #40: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #41: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2StreamError.Error
+      #42: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2StreamError.Error
+      #43: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #44: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #45: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2chunkWriter.Write
+      #46: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2chunkWriter.Write
+      #47: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2connError.Error
+      #48: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2connError.Error
+      #49: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2duplicatePseudoHeaderError.Error
+      #50: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2duplicatePseudoHeaderError.Error
+      #51: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldNameError.Error
+      #52: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldNameError.Error
+      #53: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldValueError.Error
+      #54: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldValueError.Error
+      #55: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2pseudoHeaderError.Error
+      #56: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2pseudoHeaderError.Error
+      #57: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.http2requestBody.Read
+      #58: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.http2requestBody.Read
+      #59: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.Write
+      #60: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.Write
+      #61: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.http2responseWriter.WriteHeader
+      #62: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.http2responseWriter.WriteHeader
+      #63: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.WriteString
+      #64: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.WriteString
+      #65: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #66: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #67: internal/session/store.go:35:18: session.newToken calls rand.Read, which eventually calls http.loggingConn.Read
+      #68: internal/session/store.go:35:18: session.newToken calls rand.Read, which eventually calls http.loggingConn.Read
+      #69: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.loggingConn.Write
+      #70: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.loggingConn.Write
+      #71: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #72: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #73: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls http.onceCloseListener.Close
+      #74: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls http.onceCloseListener.Close
+      #75: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.ReadFrom
+      #76: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.ReadFrom
+      #77: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.Write
+      #78: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.Write
+      #79: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.response.WriteHeader
+      #80: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.response.WriteHeader
+
+Vulnerability #6: GO-2026-6611
+    Excessive CPU consumption from repeated initial window changes in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6611
+  Standard library
+    Found in: net/http@go1.25.5
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/handler/response.go:15:12: handler.writeError calls http.Error
+      #2: internal/handler/response.go:15:12: handler.writeError calls http.Error
+      #3: internal/handler/file.go:91:16: handler.FileHandler.Download calls http.Header.Set
+      #4: internal/handler/file.go:91:16: handler.FileHandler.Download calls http.Header.Set
+      #5: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+      #6: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+      #7: internal/handler/file.go:27:30: handler.FileHandler.Upload calls http.Request.FormFile
+      #8: internal/handler/file.go:27:30: handler.FileHandler.Upload calls http.Request.FormFile
+      #9: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm
+      #10: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm
+      #11: internal/handler/router.go:15:16: handler.NewRouter calls http.ServeMux.HandleFunc
+      #12: internal/handler/router.go:15:16: handler.NewRouter calls http.ServeMux.HandleFunc
+      #13: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.body.Read
+      #14: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.body.Read
+      #15: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyEOFSignal.Read
+      #16: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyEOFSignal.Read
+      #17: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyLocked.Read
+      #18: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyLocked.Read
+      #19: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.checkConnErrorWriter.Write
+      #20: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.checkConnErrorWriter.Write
+      #21: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.chunkWriter.Write
+      #22: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.chunkWriter.Write
+      #23: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.connReader.Read
+      #24: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.connReader.Read
+      #25: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.expectContinueReader.Read
+      #26: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.expectContinueReader.Read
+      #27: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ConnectionError.Error
+      #28: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ConnectionError.Error
+      #29: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #30: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #31: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #32: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #33: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #34: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #35: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #36: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #37: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #38: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #39: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #40: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #41: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2StreamError.Error
+      #42: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2StreamError.Error
+      #43: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #44: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #45: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2chunkWriter.Write
+      #46: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2chunkWriter.Write
+      #47: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2connError.Error
+      #48: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2connError.Error
+      #49: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2duplicatePseudoHeaderError.Error
+      #50: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2duplicatePseudoHeaderError.Error
+      #51: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldNameError.Error
+      #52: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldNameError.Error
+      #53: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldValueError.Error
+      #54: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldValueError.Error
+      #55: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2pseudoHeaderError.Error
+      #56: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2pseudoHeaderError.Error
+      #57: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.http2requestBody.Read
+      #58: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.http2requestBody.Read
+      #59: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.Write
+      #60: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.Write
+      #61: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.http2responseWriter.WriteHeader
+      #62: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.http2responseWriter.WriteHeader
+      #63: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.WriteString
+      #64: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.WriteString
+      #65: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #66: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #67: internal/session/store.go:35:18: session.newToken calls rand.Read, which eventually calls http.loggingConn.Read
+      #68: internal/session/store.go:35:18: session.newToken calls rand.Read, which eventually calls http.loggingConn.Read
+      #69: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.loggingConn.Write
+      #70: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.loggingConn.Write
+      #71: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #72: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #73: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls http.onceCloseListener.Close
+      #74: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls http.onceCloseListener.Close
+      #75: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.ReadFrom
+      #76: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.ReadFrom
+      #77: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.Write
+      #78: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.Write
+      #79: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.response.WriteHeader
+      #80: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.response.WriteHeader
+
+Vulnerability #7: GO-2026-6608
+    Memory limit bypass when parsing MIME headers in net/textproto,
+    mime/multipart
+  More info: https://pkg.go.dev/vuln/GO-2026-6608
+  Standard library
+    Found in: mime/multipart@go1.25.5
+    Fixed in: mime/multipart@go1.26.9
+    Example traces found:
+      #1: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm, which calls multipart.Reader.ReadForm
+      #2: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls textproto.Reader.ReadMIMEHeader
+
+Vulnerability #8: GO-2026-6607
+    Reject malformed ECH outer extension references in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-6607
+  Standard library
+    Found in: crypto/tls@go1.25.5
+    Fixed in: crypto/tls@go1.26.9
+    Example traces found:
+      #1: internal/repository/file.go:38:15: repository.FileRepo.ListByOwner calls sql.Rows.Next, which eventually calls tls.Conn.Handshake
+      #2: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.HandshakeContext
+      #3: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls tls.Conn.Read
+      #4: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.Write
+
+Vulnerability #9: GO-2026-6603
+    HTTP/2 server memory exhaustion due to Trailer headers in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6603
+  Standard library
+    Found in: net/http@go1.25.5
+    Fixed in: net/http@go1.26.9
+    Example traces found:
+      #1: internal/handler/response.go:15:12: handler.writeError calls http.Error
+      #2: internal/handler/response.go:15:12: handler.writeError calls http.Error
+      #3: internal/handler/file.go:91:16: handler.FileHandler.Download calls http.Header.Set
+      #4: internal/handler/file.go:91:16: handler.FileHandler.Download calls http.Header.Set
+      #5: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+      #6: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+      #7: internal/handler/file.go:27:30: handler.FileHandler.Upload calls http.Request.FormFile
+      #8: internal/handler/file.go:27:30: handler.FileHandler.Upload calls http.Request.FormFile
+      #9: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm
+      #10: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm
+      #11: internal/handler/router.go:15:16: handler.NewRouter calls http.ServeMux.HandleFunc
+      #12: internal/handler/router.go:15:16: handler.NewRouter calls http.ServeMux.HandleFunc
+      #13: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.body.Read
+      #14: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.body.Read
+      #15: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyEOFSignal.Read
+      #16: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyEOFSignal.Read
+      #17: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyLocked.Read
+      #18: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.bodyLocked.Read
+      #19: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.checkConnErrorWriter.Write
+      #20: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.checkConnErrorWriter.Write
+      #21: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.chunkWriter.Write
+      #22: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.chunkWriter.Write
+      #23: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.connReader.Read
+      #24: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.connReader.Read
+      #25: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.expectContinueReader.Read
+      #26: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.expectContinueReader.Read
+      #27: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ConnectionError.Error
+      #28: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ConnectionError.Error
+      #29: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #30: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2ErrCode.String
+      #31: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #32: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameHeader.String
+      #33: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #34: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameType.String
+      #35: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #36: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2FrameWriteRequest.String
+      #37: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #38: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2Setting.String
+      #39: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #40: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2SettingID.String
+      #41: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2StreamError.Error
+      #42: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2StreamError.Error
+      #43: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #44: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2bufferedWriterTimeoutWriter.Write
+      #45: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2chunkWriter.Write
+      #46: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.http2chunkWriter.Write
+      #47: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2connError.Error
+      #48: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2connError.Error
+      #49: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2duplicatePseudoHeaderError.Error
+      #50: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2duplicatePseudoHeaderError.Error
+      #51: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldNameError.Error
+      #52: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldNameError.Error
+      #53: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldValueError.Error
+      #54: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2headerFieldValueError.Error
+      #55: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2pseudoHeaderError.Error
+      #56: internal/session/store.go:35:18: session.newToken calls rand.Read, which calls http.http2pseudoHeaderError.Error
+      #57: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.http2requestBody.Read
+      #58: internal/handler/auth.go:47:42: handler.AuthHandler.Login calls json.Decoder.Decode, which eventually calls http.http2requestBody.Read
+      #59: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.Write
+      #60: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.Write
+      #61: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.http2responseWriter.WriteHeader
+      #62: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.http2responseWriter.WriteHeader
+      #63: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.WriteString
+      #64: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.http2responseWriter.WriteString
+      #65: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #66: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls http.http2writeData.String
+      #67: internal/session/store.go:35:18: session.newToken calls rand.Read, which eventually calls http.loggingConn.Read
+      #68: internal/session/store.go:35:18: session.newToken calls rand.Read, which eventually calls http.loggingConn.Read
+      #69: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.loggingConn.Write
+      #70: internal/repository/file.go:35:2: repository.FileRepo.ListByOwner calls sql.Rows.Close, which eventually calls http.loggingConn.Write
+      #71: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #72: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.maxBytesReader.Read
+      #73: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls http.onceCloseListener.Close
+      #74: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls http.onceCloseListener.Close
+      #75: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.ReadFrom
+      #76: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.ReadFrom
+      #77: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.Write
+      #78: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls http.response.Write
+      #79: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.response.WriteHeader
+      #80: internal/handler/file.go:117:15: handler.FileHandler.Delete calls http.response.WriteHeader
+
+Vulnerability #10: GO-2026-6090
+    Limit handshake messages we are willing to accept post-handshake in
+    crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-6090
+  Standard library
+    Found in: crypto/tls@go1.25.5
+    Fixed in: crypto/tls@go1.25.13
+    Example traces found:
+      #1: internal/repository/file.go:38:15: repository.FileRepo.ListByOwner calls sql.Rows.Next, which eventually calls tls.Conn.Handshake
+      #2: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.HandshakeContext
+      #3: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls tls.Conn.Read
+      #4: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.Write
+
+Vulnerability #11: GO-2026-6089
+    Apply ReadHeaderTimeout when doing unencrypted HTTP/2 check in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6089
+  Standard library
+    Found in: net/http@go1.25.5
+    Fixed in: net/http@go1.25.13
+    Example traces found:
+      #1: cmd/server/main.go:40:31: server.main calls http.ListenAndServe
+
+Vulnerability #12: GO-2026-5972
+    Enforce maximum recursion depth in encoding/asn1
+  More info: https://pkg.go.dev/vuln/GO-2026-5972
+  Standard library
+    Found in: encoding/asn1@go1.25.5
+    Fixed in: encoding/asn1@go1.25.13
+    Example traces found:
+      #1: internal/session/store.go:4:2: session.init calls rand.init, which eventually calls asn1.Unmarshal
+
+Vulnerability #13: GO-2026-5856
+    Invoking Encrypted Client Hello privacy leak in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-5856
+  Standard library
+    Found in: crypto/tls@go1.25.5
+    Fixed in: crypto/tls@go1.25.12
+    Example traces found:
+      #1: internal/repository/file.go:38:15: repository.FileRepo.ListByOwner calls sql.Rows.Next, which eventually calls tls.Conn.Handshake
+      #2: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.HandshakeContext
+      #3: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls tls.Conn.Read
+      #4: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.Write
+
+Vulnerability #14: GO-2026-5039
+    Arbitrary inputs are included in errors without any escaping in
+    net/textproto
+  More info: https://pkg.go.dev/vuln/GO-2026-5039
+  Standard library
+    Found in: net/textproto@go1.25.5
+    Fixed in: net/textproto@go1.25.11
+    Example traces found:
+      #1: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls textproto.Reader.ReadMIMEHeader
+
+Vulnerability #15: GO-2026-5037
+    Inefficient candidate hostname parsing in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-5037
+  Standard library
+    Found in: crypto/x509@go1.25.5
+    Fixed in: crypto/x509@go1.25.11
+    Example traces found:
+      #1: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls x509.Certificate.Verify
+      #2: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls x509.Certificate.VerifyHostname
+      #3: internal/handler/file.go:91:51: handler.FileHandler.Download calls fmt.Sprintf, which eventually calls x509.HostnameError.Error
+
+Vulnerability #16: GO-2026-4971
+    Panic in Dial and LookupPort when handling NUL byte on Windows in net
+  More info: https://pkg.go.dev/vuln/GO-2026-4971
+  Standard library
+    Found in: net@go1.25.5
+    Fixed in: net@go1.25.10
+    Example traces found:
+      #1: internal/repository/file.go:38:15: repository.FileRepo.ListByOwner calls sql.Rows.Next, which eventually calls net.Dialer.Dial
+      #2: internal/repository/file.go:38:15: repository.FileRepo.ListByOwner calls sql.Rows.Next, which eventually calls net.Dialer.DialContext
+      #3: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls net.Listen
+
+Vulnerability #17: GO-2026-4947
+    Unexpected work during chain building in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4947
+  Standard library
+    Found in: crypto/x509@go1.25.5
+    Fixed in: crypto/x509@go1.25.9
+    Example traces found:
+      #1: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls x509.Certificate.Verify
+
+Vulnerability #18: GO-2026-4946
+    Inefficient policy validation in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-4946
+  Standard library
+    Found in: crypto/x509@go1.25.5
+    Fixed in: crypto/x509@go1.25.9
+    Example traces found:
+      #1: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls x509.Certificate.Verify
+
+Vulnerability #19: GO-2026-4870
+    Unauthenticated TLS 1.3 KeyUpdate record can cause persistent connection
+    retention and DoS in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-4870
+  Standard library
+    Found in: crypto/tls@go1.25.5
+    Fixed in: crypto/tls@go1.25.9
+    Example traces found:
+      #1: internal/repository/file.go:38:15: repository.FileRepo.ListByOwner calls sql.Rows.Next, which eventually calls tls.Conn.Handshake
+      #2: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.HandshakeContext
+      #3: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls tls.Conn.Read
+      #4: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.Write
+
+Vulnerability #20: GO-2026-4601
+    Incorrect parsing of IPv6 host literals in net/url
+  More info: https://pkg.go.dev/vuln/GO-2026-4601
+  Standard library
+    Found in: net/url@go1.25.5
+    Fixed in: net/url@go1.25.8
+    Example traces found:
+      #1: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls url.Parse
+      #2: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls url.ParseRequestURI
+
+Vulnerability #21: GO-2026-4341
+    Memory exhaustion in query parameter parsing in net/url
+  More info: https://pkg.go.dev/vuln/GO-2026-4341
+  Standard library
+    Found in: net/url@go1.25.5
+    Fixed in: net/url@go1.25.6
+    Example traces found:
+      #1: internal/handler/file.go:22:32: handler.FileHandler.Upload calls http.Request.ParseMultipartForm, which eventually calls url.ParseQuery
+      #2: internal/db/db.go:11:21: db.Connect calls sql.Open, which eventually calls url.URL.Query
+
+Vulnerability #22: GO-2026-4340
+    Handshake messages may be processed at the incorrect encryption level in
+    crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-4340
+  Standard library
+    Found in: crypto/tls@go1.25.5
+    Fixed in: crypto/tls@go1.25.6
+    Example traces found:
+      #1: internal/repository/file.go:38:15: repository.FileRepo.ListByOwner calls sql.Rows.Next, which eventually calls tls.Conn.Handshake
+      #2: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.HandshakeContext
+      #3: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls tls.Conn.Read
+      #4: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.Write
+
+Vulnerability #23: GO-2026-4337
+    Unexpected session resumption in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-4337
+  Standard library
+    Found in: crypto/tls@go1.25.5
+    Fixed in: crypto/tls@go1.25.7
+    Example traces found:
+      #1: internal/repository/file.go:38:15: repository.FileRepo.ListByOwner calls sql.Rows.Next, which eventually calls tls.Conn.Handshake
+      #2: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.HandshakeContext
+      #3: internal/handler/file.go:93:16: handler.FileHandler.Download calls io.Copy, which eventually calls tls.Conn.Read
+      #4: cmd/server/main.go:40:31: server.main calls http.ListenAndServe, which eventually calls tls.Conn.Write
+
+Your code is affected by 23 vulnerabilities from the Go standard library.
+This scan also found 12 vulnerabilities in packages you import and 13
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.
