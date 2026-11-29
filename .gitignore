@@ -1,0 +1,4 @@
+vaultfs
+uploads/
+*.exe
+.DS_Store
